@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Madam Ji</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#09091f,#15154d,#300050);
+overflow-x:hidden;
+color:white;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:500px;
+height:500px;
+background:#ff4fd8;
+filter:blur(180px);
+top:-150px;
+left:-100px;
+opacity:.45;
+z-index:-2;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:500px;
+height:500px;
+background:#00d9ff;
+filter:blur(180px);
+bottom:-150px;
+right:-100px;
+opacity:.4;
+z-index:-2;
+}
+
+.card{
+width:95%;
+max-width:900px;
+padding:40px;
+border-radius:30px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(25px);
+border:1px solid rgba(255,255,255,.2);
+text-align:center;
+box-shadow:0 0 50px rgba(0,0,0,.4);
+animation:fade 1.5s;
+}
+
+@keyframes fade{
+from{
+transform:translateY(40px);
+opacity:0;
+}
+to{
+transform:translateY(0);
+opacity:1;
+}
+}
+
+h1{
+font-size:55px;
+background:linear-gradient(90deg,#FFD700,#FF66C4,#6CF0FF);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:15px;
+}
+
+h2{
+font-size:28px;
+margin-bottom:20px;
+color:#ffe98c;
+}
+
+p{
+font-size:18px;
+line-height:1.9;
+color:#f4f4f4;
+margin:20px 0;
+}
+
+.countdown{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px;
+margin:35px 0;
+}
+
+.box{
+background:rgba(255,255,255,.12);
+padding:20px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,.15);
+transition:.4s;
+}
+
+.box:hover{
+transform:translateY(-8px);
+background:rgba(255,255,255,.2);
+}
+
+.box h3{
+font-size:42px;
+color:#FFD700;
+}
+
+.box span{
+font-size:15px;
+letter-spacing:1px;
+}
+
+.message{
+margin-top:35px;
+font-size:22px;
+font-weight:600;
+color:#ffd6f7;
+}
+
+.footer{
+margin-top:40px;
+font-size:16px;
+opacity:.8;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+top:0;
+left:0;
+}
+
+.heart{
+position:absolute;
+color:#ff5cb8;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(.5);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120px) scale(1.5);
+opacity:0;
+}
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ff4fd8,#7a5cff,#00d9ff);
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.4s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 30px #ff66c4;
+}
+
+@media(max-width:700px){
+
+h1{
+font-size:38px;
+}
+
+.countdown{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+
+<h1>🎉 Happy Birthday Madam Ji 🎂</h1>
+
+<h2>Countdown to 20 July</h2>
+
+<div class="countdown">
+
+<div class="box">
+<h3 id="days">00</h3>
+<span>Days</span>
+</div>
+
+<div class="box">
+<h3 id="hours">00</h3>
+<span>Hours</span>
+</div>
+
+<div class="box">
+<h3 id="minutes">00</h3>
+<span>Minutes</span>
+</div>
+
+<div class="box">
+<h3 id="seconds">00</h3>
+<span>Seconds</span>
+</div>
+
+</div>
+
+<p>
+🌸 Dear Madam Ji,
+</p>
+
+<p>
+Your kindness, wisdom, and dedication inspire everyone around you.
+May your birthday bring endless happiness, beautiful memories,
+good health, success, and countless reasons to smile.
+Thank you for being a wonderful mentor and an amazing human being.
+May every dream in your life come true.
+</p>
+
+<div class="message">
+✨ Wishing You a Wonderful Birthday Filled with Joy, Love, Happiness & Success! ✨
+</div>
+
+<button onclick="showWish()">
+🎁 Open Birthday Surprise
+</button>
+
+<div class="footer">
+Made with ❤️ and Respect
+</div>
+
+</div>
+
+<script>
+
+// Change year if needed
+const birthday = new Date("July 20, 2026 00:00:00").getTime();
+
+const timer = setInterval(function(){
+
+const now = new Date().getTime();
+
+const distance = birthday - now;
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/60000);
+const seconds = Math.floor((distance%(60000))/1000);
+
+document.getElementById("days").innerHTML = days>=0?days:0;
+document.getElementById("hours").innerHTML = hours>=0?hours:0;
+document.getElementById("minutes").innerHTML = minutes>=0?minutes:0;
+document.getElementById("seconds").innerHTML = seconds>=0?seconds:0;
+
+if(distance<0){
+clearInterval(timer);
+document.querySelector(".countdown").innerHTML=
+"<h2 style='grid-column:1/-1;color:#FFD700;'>🎂 Happy Birthday Madam Ji! 🎉</h2>";
+}
+
+},1000);
+
+function showWish(){
+
+alert("🌸 Happy Birthday Madam Ji! 🌸\n\nMay your life always be filled with happiness, good health, success, peace, and endless smiles. Wishing you a wonderful year ahead. 🎂🎉");
+
+}
+
+// Floating Hearts
+
+const hearts=document.getElementById("hearts");
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=["💖","💕","💗","💝","🌸","✨"][Math.floor(Math.random()*6)];
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+hearts.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},9000);
+
+},300);
+
+</script>
+
+</body>
+</html>
